@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You Panda</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+background:#fde2e4;
+font-family:'Playfair Display',serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+/* envelope */
+
+.envelope-wrapper{
+width:320px;
+height:220px;
+position:relative;
+}
+
+.envelope{
+width:100%;
+height:100%;
+background:#fff;
+border-radius:8px;
+box-shadow:0 8px 25px rgba(0,0,0,0.2);
+position:relative;
+overflow:hidden;
+}
+
+.flap{
+position:absolute;
+width:100%;
+height:100%;
+background:#ffb3c1;
+clip-path:polygon(0 0,100% 0,50% 60%);
+transform-origin:top;
+transition:1s;
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+
+.envelope-text{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+}
+
+.envelope-text h2{
+font-family:'Dancing Script',cursive;
+margin:0;
+font-size:32px;
+}
+
+button{
+padding:8px 18px;
+border:none;
+background:#ff6b81;
+color:white;
+border-radius:20px;
+margin-top:15px;
+cursor:pointer;
+}
+
+/* letter */
+
+.letter{
+display:none;
+width:90%;
+max-width:520px;
+height:75vh;
+background:#fffdf6;
+padding:30px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+position:relative;
+overflow:auto;
+}
+
+.watermark{
+position:absolute;
+font-size:220px;
+opacity:0.05;
+top:20%;
+left:20%;
+}
+
+.text{
+font-size:18px;
+line-height:1.7;
+min-height:250px;
+}
+
+.next{
+margin-top:20px;
+}
+
+/* cake page */
+
+.cakepage{
+display:none;
+text-align:center;
+}
+
+.cake{
+font-size:110px;
+margin-top:20px;
+}
+
+h1{
+font-family:'Dancing Script',cursive;
+font-size:40px;
+}
+
+/* hearts */
+
+.heart{
+position:fixed;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="pop">
+<source src="pop.mp3" type="audio/mpeg">
+</audio>
+
+<!-- envelope -->
+
+<div class="envelope-wrapper" id="envelopeBox">
+<div class="envelope" id="envelope">
+
+<div class="flap"></div>
+
+<div class="envelope-text">
+<h2>For You Panda 🐼</h2>
+<p>From Your Sweetie Pie</p>
+<button onclick="openLetter()">Open</button>
+</div>
+
+</div>
+</div>
+
+<!-- PAGE 1 -->
+
+<div class="letter" id="p1">
+<div class="watermark">🌸</div>
+<div class="text" id="t1"></div>
+<button class="next" onclick="nextPage(2)">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="letter" id="p2">
+<div class="watermark">🌸</div>
+<div class="text" id="t2"></div>
+<button class="next" onclick="nextPage(3)">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="letter" id="p3">
+<div class="watermark">🌸</div>
+<div class="text" id="t3"></div>
+<button class="next" onclick="nextPage(4)">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="letter" id="p4">
+<div class="watermark">🌸</div>
+<div class="text" id="t4"></div>
+<button class="next" onclick="showCake()">Final Surprise</button>
+</div>
+
+<!-- CAKE PAGE -->
+
+<div class="cakepage" id="cake">
+
+<h1>Happy Birthday Panda 🎉</h1>
+
+<div id="cakeArea" onclick="blowCandles()">
+
+<div class="cake">🎂</div>
+
+<div id="candles" style="font-size:35px">🕯️🕯️🕯️</div>
+
+</div>
+
+<p>Tap the candles and make a wish ✨</p>
+
+</div>
+
+<script>
+
+/* MESSAGE */
+
+const pages=[
+
+`Hello 😊 how are you? I hope things are working out for you over there. Because of the distance I can't give you a real letter, so I'm sending you this instead 😌.
+
+I know you love letters and they make you happy, and today as you turn 21 I want you to be the happiest all year.
+
+And to be happy all year you should be happy on your birthday first. I know it's just a myth but still 😅.
+
+No matter the distance between us, you are still very close to me.`,
+
+`I still remember the time we spent together — the all day talks, sharing secrets, motivating each other, helping each other through tough situations, and laughing so much.
+
+And you know what? Those few walks we had are so memorable.
+
+You always had a chocolate for me like I'm a baby. And no matter how small the chocolate was, you always shared it with me.
+
+Not only chocolates, but even your favourite ice creams.`,
+
+`Those moments still make me happy whenever I think about them.
+
+I do have regrets for not spending proper time with you when you last came here 🤧.
+
+I will always wish to get another chance for us to hang out again and be funny like we used to be.
+
+I will always wait for that day.`,
+
+`But for today you must enjoy over there. Since I'm not there, it's on you to eat a chocolate from my share 🍫.
+
+I will wish for your success so that you can gift me the expensive thing I always wanted 😅.
+
+Wish you good luck, stay motivated, stay happy, keep growing.
+
+And most importantly don't forget that you have a friend you can always talk to.
+
+So Happy Birthday Cutie Pie 😁💝💝💝
+
+~ Your Charger (if you remember this name)`]
+
+/* typing effect */
+
+function typeText(text,element){
+
+let i=0
+element.innerHTML=""
+
+let timer=setInterval(()=>{
+
+element.innerHTML+=text.charAt(i)
+
+i++
+
+if(i>=text.length)clearInterval(timer)
+
+},35)
+
+}
+
+/* open envelope */
+
+function openLetter(){
+
+document.getElementById("envelope").classList.add("open")
+
+setTimeout(()=>{
+
+document.getElementById("envelopeBox").style.display="none"
+document.getElementById("p1").style.display="block"
+
+typeText(pages[0],document.getElementById("t1"))
+
+document.getElementById("music").play()
+
+startHearts()
+
+},900)
+
+}
+
+/* next page */
+
+function nextPage(n){
+
+document.querySelectorAll(".letter").forEach(p=>p.style.display="none")
+
+document.getElementById("p"+n).style.display="block"
+
+typeText(pages[n-1],document.getElementById("t"+n))
+
+}
+
+/* cake */
+
+function showCake(){
+
+document.querySelectorAll(".letter").forEach(p=>p.style.display="none")
+
+document.getElementById("cake").style.display="block"
+
+}
+
+/* blow candles */
+
+function blowCandles(){
+
+document.getElementById("candles").innerHTML="💨💨💨"
+
+document.getElementById("pop").play()
+
+confetti()
+
+let msg=document.createElement("p")
+
+msg.innerHTML="Hope all your wishes come true 💖"
+
+msg.style.fontSize="22px"
+
+msg.style.marginTop="20px"
+
+document.getElementById("cake").appendChild(msg)
+
+}
+
+/* confetti */
+
+function confetti(){
+
+for(let i=0;i<100;i++){
+
+let c=document.createElement("div")
+
+c.innerHTML="🎉"
+
+c.style.position="fixed"
+
+c.style.left=Math.random()*100+"vw"
+
+c.style.top="-10px"
+
+c.style.fontSize="30px"
+
+document.body.appendChild(c)
+
+let fall=setInterval(()=>{
+
+c.style.top=parseInt(c.style.top)+5+"px"
+
+if(parseInt(c.style.top)>window.innerHeight){
+
+clearInterval(fall)
+
+c.remove()
+
+}
+
+},30)
+
+}
+
+}
+
+/* floating hearts */
+
+function startHearts(){
+
+setInterval(()=>{
+
+let h=document.createElement("div")
+
+h.className="heart"
+
+h.innerHTML="💖"
+
+h.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(h)
+
+setTimeout(()=>h.remove(),6000)
+
+},700)
+
+}
+
+</script>
+
+</body>
+</html>
